@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Tania ❤️</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+overflow:hidden;
+font-family: 'Segoe UI', sans-serif;
+background:black;
+color:white;
+text-align:center;
+}
+
+/* Intro Screen */
+#intro{
+position:absolute;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:60px;
+cursor:pointer;
+z-index:10;
+animation:blink 1.5s infinite alternate;
+}
+
+@keyframes blink{
+from{opacity:0.5;}
+to{opacity:1;}
+}
+
+/* Main container */
+.container{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:90%;
+display:none;
+}
+
+/* BIG TEXT */
+.big{
+font-size:90px;
+font-weight:bold;
+margin:40px 0;
+}
+
+.medium{
+font-size:65px;
+margin:35px 0;
+}
+
+.final{
+font-size:110px;
+font-weight:bold;
+margin-top:50px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 20px #fff;}
+to{text-shadow:0 0 40px #ff2e63, 0 0 80px #ff99cc;}
+}
+
+/* TANIA glow */
+.name{
+font-size:130px;
+color:#ff2e63;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+/* Moving gradient background */
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.background{
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(-45deg,#ff2e63,#ff9ecb,#1a1a2e,#ff0066);
+background-size:400% 400%;
+animation:gradientMove 10s ease infinite;
+z-index:-1;
+}
+
+/* Hearts */
+.heart{
+position:absolute;
+width:20px;
+height:20px;
+background:red;
+transform:rotate(-45deg);
+animation:float 6s linear infinite;
+}
+.heart::before,
+.heart::after{
+content:"";
+position:absolute;
+width:20px;
+height:20px;
+background:red;
+border-radius:50%;
+}
+.heart::before{top:-10px;left:0;}
+.heart::after{left:10px;top:0;}
+
+@keyframes float{
+0%{bottom:-10px;opacity:1;}
+100%{bottom:100vh;opacity:0;}
+}
+
+/* Sparkles */
+.sparkle{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* Firework dots */
+.firework{
+position:absolute;
+width:6px;
+height:6px;
+background:yellow;
+border-radius:50%;
+animation:explode 1s forwards;
+}
+@keyframes explode{
+to{
+transform:translate(var(--x), var(--y));
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="intro">Click to Begin ❤️</div>
+
+<div class="background"></div>
+
+<div class="container" id="main">
+
+<div class="big">You are very strong mentally all around 💖</div>
+
+<div class="medium">
+I wish I could hold your hand,<br>
+look into your eyes,<br>
+and kiss you this Valentine's...
+</div>
+
+<div class="medium">
+But fake Bhindow ko itna sav kaha naseeb hoga 😔
+</div>
+
+<div class="name">TANIA</div>
+
+<div class="final">
+Happy Valentinesss 💕<br>
+I love youu Taniaa 🌹
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* Start experience */
+document.getElementById("intro").onclick=function(){
+document.getElementById("intro").style.display="none";
+document.getElementById("main").style.display="block";
+document.getElementById("music").play();
+};
+
+/* Floating hearts */
+function createHeart(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.animationDuration=(4+Math.random()*3)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+/* Sparkles */
+function createSparkle(){
+let s=document.createElement("div");
+s.className="sparkle";
+s.style.top=Math.random()*window.innerHeight+"px";
+s.style.left=Math.random()*window.innerWidth+"px";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),2000);
+}
+setInterval(createSparkle,200);
+
+/* Fireworks */
+function createFirework(x,y){
+for(let i=0;i<20;i++){
+let f=document.createElement("div");
+f.className="firework";
+f.style.left=x+"px";
+f.style.top=y+"px";
+f.style.setProperty("--x",(Math.random()*200-100)+"px");
+f.style.setProperty("--y",(Math.random()*200-100)+"px");
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+}
+setInterval(()=>{
+createFirework(Math.random()*window.innerWidth,
+Math.random()*window.innerHeight/2);
+},2000);
+
+</script>
+
+</body>
+  </html>
